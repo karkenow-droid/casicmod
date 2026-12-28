@@ -12,14 +12,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.8'
-      - name: build
-        run: |
-          ls -R
-          for z in *.zip; do if [ -f "$z" ]; then unzip -o "$z"; fi; done
-          f=$(find . -name build.gradle | head -n 1)
-          cd "$(dirname "$f")"
-          gradle build
+      - run: unzip -o royalcasino-stage2.zip && cd stage2 && gradle build
       - uses: actions/upload-artifact@v4
         with:
           name: royalcasino
-          path: '**/build/libs/*.jar'
+          path: stage2/build/libs/*.jar
